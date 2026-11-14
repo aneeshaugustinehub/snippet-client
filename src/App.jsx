@@ -2,9 +2,9 @@
 // import PublicRoute from "./components/PublicRoute";
 // import Error from "./components/error";
 import Todo from "./components/Todo";
-import Connect from "./components/Connect";
 import { Routes, Route } from "react-router-dom";
 import Profile from "./page/Profile";
+import ConnectPeople from "./page/ConnectPeople";
 import EditProfile from "./page/EditProfile";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
@@ -93,7 +93,7 @@ export default function App() {
               path="/connect_people"
               element={
                 <ProtectedRoute>
-                  <Connect />
+                  <ConnectPeople/>
                 </ProtectedRoute>
               }
             />

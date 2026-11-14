@@ -90,6 +90,8 @@ export const UserProvider = ({ children }) => {
     console.log(bannerPic, profilePic);
 
     try {
+      const token = localStorage.getItem("token");
+
       await axios.put(USER_URL, formData, {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -113,14 +115,19 @@ export const UserProvider = ({ children }) => {
       return "Password must be at least 8 characters";
     }
     try {
-      const res = await axios.post(USER_URL + "register", {
-        email: email,
-        name: name,
-        userId: userId,
-        password: password,
-        dob: birthday,
-        withCredentials: true,
-      });
+      const res = await axios.post(
+        USER_URL + "register",
+        {
+          email: email,
+          name: name,
+          userId: userId,
+          password: password,
+          dob: birthday,
+        },
+        {
+          withCredentials: true,
+        },
+      );
       console.log("Signup", res.data.token);
       localStorage.setItem("token", res.data.token);
       queryClient.setQueryData(["user"], res.data.user);
@@ -156,6 +163,7 @@ export const UserProvider = ({ children }) => {
 
   const { mutate: AddBookmark } = useMutation({
     mutationFn: async ({ postId }) => {
+      const token = localStorage.getItem("token");
       await axios.put(
         USER_URL + "bookmark/",
         { postId },
@@ -176,6 +184,7 @@ export const UserProvider = ({ children }) => {
 
   const { mutate: onClickFollow } = useMutation({
     mutationFn: async (Id) => {
+      const token = localStorage.getItem("token");
       await axios.put(
         USER_URL + "follow/",
         { Id },
