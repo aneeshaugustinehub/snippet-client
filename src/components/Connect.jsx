@@ -1,18 +1,9 @@
 import { Link } from "react-router-dom";
 import FollowButton from "./FollowButton";
-import { useUser } from "./UserContext";
-import Loading from "./Loading";
-import Error from "./Error";
 
-export default function Connect() {
-  const { users, usersError, usersIsLoading } = useUser();
-  const BASE_URL = import.meta.env.VITE_BASE_URL + "profilesImage/";
-  if (usersIsLoading) {
-    return <Loading />;
-  }
-  if (usersError) {
-    return <Error />;
-  }
+const BASE_URL = import.meta.env.VITE_BASE_URL + "profilesImage/";
+
+export default function Connect({users}) {
   return (
     <>
       <div className="px-4 py-3 ">
