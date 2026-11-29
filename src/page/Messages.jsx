@@ -8,7 +8,8 @@ import { IoSettingsOutline, IoSendSharp } from "react-icons/io5";
 import { BsEmojiSmile, BsImage } from "react-icons/bs";
 import { MdOutlineGif } from "react-icons/md";
 
-const BASE_URL = import.meta.env.VITE_BASE_URL.replace(/\/$/, "");
+const API_URL = "/api";   // API calls go through Vite proxy → localhost:3000
+const SOCKET_URL = "";    // same-origin WebSocket → Vite proxies /socket.io
 const authConfig = () => ({
   headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
 });
@@ -35,7 +36,7 @@ function Avatar({ user, size = "w-12 h-12" }) {
     // adjust this path to wherever your server serves profile images
     return (
       <img
-        src={`${BASE_URL}/${user.profilePic}`}
+        src={`${API_URL}/${user.profilePic}`}
         alt=""
         className={`${size} rounded-full object-cover`}
       />
@@ -63,20 +64,20 @@ export default function Messages() {
   const { data: convos = [] } = useQuery({
     queryKey: ["conversations"],
     queryFn: async () =>
-      (await axios.get(`${BASE_URL}/messages/conversations`, authConfig())).data,
+      (await axios.get(`${API_URL}/messages/conversations`, authConfig())).data,
   });
 
   const { data: messages = [] } = useQuery({
     queryKey: ["thread", activeId],
     enabled: !!activeId,
     queryFn: async () =>
-      (await axios.get(`${BASE_URL}/messages/thread/${activeId}`, authConfig())).data,
+      (await axios.get(`${API_URL}/messages/thread/${activeId}`, authConfig())).data,
   });
 
   // ---------- send ----------
   const sendMutation = useMutation({
     mutationFn: async (text) =>
-      (await axios.post(`${BASE_URL}/messages/thread/${activeId}`, { text }, authConfig())).data,
+      (await axios.post(`${API_URL}/messages/thread/${activeId}`, { text }, authConfig())).data,
     onSuccess: (msg) => {
       qc.setQueryData(["thread", msg.receiver], (old = []) => [...old, msg]);
       qc.invalidateQueries({ queryKey: ["conversations"] });
@@ -90,7 +91,7 @@ export default function Messages() {
   }, [activeId]);
 
   useEffect(() => {
-    const socket = io(BASE_URL, { auth: { token: localStorage.getItem("token") } });
+    const socket = io(SOCKET_URL, { auth: { token: localStorage.getItem("token") } });
 
     socket.on("newMessage", (msg) => {
       if (msg.sender === activeIdRef.current) {
