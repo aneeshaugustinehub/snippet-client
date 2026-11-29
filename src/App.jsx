@@ -24,7 +24,7 @@ import { PostsProvider } from "../src/components/PostsProvider";
 export default function App() {
   return (
     <>
-      <div className="color min-h-screen flex justify-center">
+      <div className="color h-screen overflow-hidden flex justify-center overflow-x-hidden">
         <Routes>
           <Route
             path="/login"

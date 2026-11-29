@@ -1,12 +1,10 @@
 import { GoHome } from "react-icons/go";
-import { IoSearch } from "react-icons/io5";
+import { IoSearch, IoLogoOctocat } from "react-icons/io5";
+import { IoMdAddCircleOutline } from "react-icons/io";
 import { MdNotificationsNone } from "react-icons/md";
 import { BsChat, BsThreeDots } from "react-icons/bs";
 import { FaRegBookmark } from "react-icons/fa6";
-import { CiUser } from "react-icons/ci";
-import { CiCircleMore } from "react-icons/ci";
-import { IoMdAddCircleOutline } from "react-icons/io";
-import { IoLogoOctocat } from "react-icons/io5";
+import { CiUser, CiCircleMore, CiSettings } from "react-icons/ci";
 import { Link } from "react-router-dom";
 // import { useEffect } from "react";
 import { useUser } from "../components/UserContext";
@@ -33,6 +31,7 @@ export default function NavBar() {
 
   return (
     <>
+      {/* ── Desktop side navbar (hidden on mobile) ── */}
       <div className="navbar">
         <div className="nav-item">
           <Link to="home" className="nav-link">
@@ -236,6 +235,58 @@ export default function NavBar() {
           </div>
         </dialog>
       </div>)}
+
+      {/* ── Mobile top bar (hidden on md+) ── */}
+      {user && (
+        <header className="fixed top-0 left-0 right-0 z-40 flex md:hidden items-center justify-between px-4 h-14 border-b border-gray-800 color">
+          {/* Left: Profile avatar */}
+          <Link to={`/${userdata?.userId}`} className="shrink-0">
+            <img
+              src={ProfileImage}
+              alt=""
+              className="rounded-full h-8 w-8 object-cover"
+            />
+          </Link>
+
+          {/* Center: logo */}
+          <Link to="/home" className="text-3xl">
+            <IoLogoOctocat />
+          </Link>
+
+          {/* Right: gear icon */}
+          <Link
+            to="/editprofile"
+            className="text-2xl hover:text-sky-400 transition-colors"
+            aria-label="Settings"
+          >
+            <CiSettings />
+          </Link>
+        </header>
+      )}
+
+      {/* ── Mobile bottom navbar (hidden on md+) ── */}
+      {user && (
+        <nav className="bottom-navbar">
+          <Link to="/home" className="flex flex-1 flex-col items-center justify-center text-2xl hover:text-sky-400 transition-colors">
+            <GoHome />
+          </Link>
+          <Link to="/explore" className="flex flex-1 flex-col items-center justify-center text-2xl hover:text-sky-400 transition-colors">
+            <IoSearch />
+          </Link>
+          <button
+            onClick={() => setNavPost(!navPost)}
+            className="flex flex-1 flex-col items-center justify-center text-2xl hover:text-sky-400 transition-colors"
+          >
+            <IoMdAddCircleOutline className="text-3xl" />
+          </button>
+          <Link to="/notifications" className="flex flex-1 flex-col items-center justify-center text-2xl hover:text-sky-400 transition-colors">
+            <MdNotificationsNone />
+          </Link>
+          <Link to="/chat" className="flex flex-1 flex-col items-center justify-center text-2xl hover:text-sky-400 transition-colors">
+            <BsChat />
+          </Link>
+        </nav>
+      )}
     </>
   );
 }

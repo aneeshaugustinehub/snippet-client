@@ -146,10 +146,10 @@ export default function Messages() {
   const totalUnread = convos.reduce((sum, c) => sum + c.unread, 0);
 
   return (
-    <div className="flex w-full max-w-[980px] min-h-screen border-x border-gray-800">
+    <div className="flex w-full max-w-[980px] h-full border-x border-gray-800 mx-auto">
 
       {/* Sidebar */}
-      <div className={`flex flex-col border-r border-gray-800 ${activeId ? "hidden md:flex w-[360px]" : "flex w-full md:w-[360px]"} flex-shrink-0`}>
+      <div className={`flex flex-col h-full min-h-0 border-r border-gray-800 ${activeId ? "hidden md:flex w-[360px]" : "flex w-full md:w-[360px]"} flex-shrink-0`}>
 
         {/* Header */}
         <div className="sticky top-0 z-10 dark:bg-black/80 bg-white/80 backdrop-blur-sm px-4 py-3.5 border-b border-gray-800 flex justify-between items-center">
@@ -225,22 +225,23 @@ export default function Messages() {
 
       {/* Chat area */}
       {activeId ? (
-        <div className="flex flex-col flex-1 min-w-0">
+        <div className="flex flex-col flex-1 min-w-0 h-full min-h-0">
 
           {/* Chat header */}
           <div className="sticky top-0 z-10 dark:bg-black/80 bg-white/80 backdrop-blur-sm px-4 py-3 border-b border-gray-800 flex items-center gap-3">
             <button
               onClick={() => setActiveUser(null)}
-              className="md:hidden text-gray-400 dark:hover:text-white hover:text-black mr-1"
+              className="md:hidden text-xl text-gray-400 dark:hover:text-white hover:text-black p-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors shrink-0"
+              aria-label="Back to conversations"
             >
               ←
             </button>
             <div className="flex-shrink-0">
               <Avatar user={activeUser} size="w-10 h-10" />
             </div>
-            <div>
-              <p className="font-semibold text-black dark:text-white text-sm">{activeUser.name}</p>
-              <p className="text-xs text-gray-500">@{activeUser.userId}</p>
+            <div className="min-w-0">
+              <p className="font-semibold text-black dark:text-white text-sm truncate">{activeUser.name}</p>
+              <p className="text-xs text-gray-500 truncate">@{activeUser.userId}</p>
             </div>
           </div>
 
@@ -267,15 +268,15 @@ export default function Messages() {
           </div>
 
           {/* Input */}
-          <div className="border-t border-gray-800 px-4 py-3">
-            <div className="flex items-center gap-2 dark:bg-gray-900 bg-gray-200 rounded-2xl px-3 py-2">
-              <button className="text-sky-500 hover:text-sky-400 transition-colors p-1" aria-label="Add image">
+          <div className="border-t border-gray-800 px-3 sm:px-4 py-3">
+            <div className="flex items-center gap-1.5 sm:gap-2 dark:bg-gray-900 bg-gray-200 rounded-2xl px-3 py-2">
+              <button className="text-sky-500 hover:text-sky-400 transition-colors p-1 shrink-0" aria-label="Add image">
                 <BsImage className="text-lg" />
               </button>
-              <button className="text-sky-500 hover:text-sky-400 transition-colors p-1" aria-label="Add GIF">
+              <button className="text-sky-500 hover:text-sky-400 transition-colors p-1 shrink-0" aria-label="Add GIF">
                 <MdOutlineGif className="text-xl" />
               </button>
-              <button className="text-sky-500 hover:text-sky-400 transition-colors p-1" aria-label="Add emoji">
+              <button className="text-sky-500 hover:text-sky-400 transition-colors p-1 shrink-0" aria-label="Add emoji">
                 <BsEmojiSmile className="text-lg" />
               </button>
               <input
@@ -285,12 +286,12 @@ export default function Messages() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKey}
                 maxLength={1000}
-                className="flex-1 bg-transparent text-black dark:text-white text-sm outline-none placeholder-gray-500"
+                className="flex-1 min-w-0 bg-transparent text-black dark:text-white text-sm outline-none placeholder-gray-500"
               />
               <button
                 onClick={sendMessage}
                 disabled={!input.trim() || sendMutation.isPending}
-                className={`p-1.5 rounded-full transition-all ${
+                className={`p-1.5 rounded-full transition-all shrink-0 ${
                   input.trim()
                     ? "text-sky-500 hover:bg-sky-500/10"
                     : "text-gray-600 cursor-not-allowed"

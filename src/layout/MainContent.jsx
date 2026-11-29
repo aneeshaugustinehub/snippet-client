@@ -19,8 +19,8 @@ export default function MainContent() {
     </div>;
   }
   return (
-    <div className="md:w-[580px]">
-      <div className="flex md:w-[580px] h-30 custom-border py-2">
+    <div className="flex flex-col w-full max-w-[580px] min-h-screen border-x border-gray-800 mx-auto">
+      <div className="flex h-30 custom-border py-2">
         <PostsProvider>
           <CreatePost />
         </PostsProvider>

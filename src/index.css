@@ -36,9 +36,12 @@
   @apply transition flex items-center
  }
  .navbar {
-  @apply text-xl sticky top-0 h-dvh overflow-y-auto xl:px-8 px-2 min-w-3 shrink-0 flex flex-col border-r border-gray-800
+  @apply text-xl h-dvh overflow-y-auto xl:px-8 px-2 min-w-3 shrink-0 flex-col border-r border-gray-800 hidden md:flex
  }
 
+ .bottom-navbar {
+  @apply fixed bottom-0 left-0 right-0 z-40 flex md:hidden border-t border-gray-800 color h-14
+ }
  .nav-link {
   @apply inline-flex text-2xl hover:bg-gray-200 dark:hover:bg-gray-800 py-2 px-2 my-1 rounded-full
  }

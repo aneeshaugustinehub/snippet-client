@@ -32,7 +32,7 @@ export default function PostsAndReplay({ post, isBookmark }) {
       {/* menu button */}
 
       <div className="custom-border pt-2">
-        <div className="flex gap-3">
+        <div className="flex gap-3 overflow-hidden">
           <div className="shrink-0"></div>
           {PostMenu && (
             <div
@@ -158,7 +158,7 @@ export default function PostsAndReplay({ post, isBookmark }) {
               </dialog>
             </div>
           )}
-          <div className="flex flex-col flex-1">
+          <div className="flex flex-col flex-1 min-w-0">
             {/* postName row */}
             <div className="flex justify-center align-top py-2 mr-4">
               <PostProfile key={post?._id} post={post} />
