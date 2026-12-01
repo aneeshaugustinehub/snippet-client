@@ -33,10 +33,9 @@ const formatShort = (iso) => {
 
 function Avatar({ user, size = "w-12 h-12" }) {
   if (user?.profilePic) {
-    // adjust this path to wherever your server serves profile images
     return (
       <img
-        src={`${API_URL}/${user.profilePic}`}
+        src={`${import.meta.env.VITE_BASE_URL}profilesImage/${user.profilePic}`}
         alt=""
         className={`${size} rounded-full object-cover`}
       />

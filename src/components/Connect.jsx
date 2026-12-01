@@ -27,7 +27,7 @@ export default function Connect({users}) {
                 <p className="text-xs text-gray-500">{u.userId}</p>
                 <p className="text-xs text-gray-400">{u.bio}</p>
               </Link>
-              <FollowButton />
+              <FollowButton id={u._id} />
             </div>
           ))}
         <Link

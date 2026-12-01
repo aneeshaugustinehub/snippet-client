@@ -9,6 +9,8 @@ export default function JoinToday() {
   const [SignupPopup, setSignupPopup] = useState(false);
   const [user_id, setUser_id] = useState("");
   const [password, setPassword] = useState("");
+  const [sign_id, setSignUser_id] = useState("");
+  const [sign_password, setSignPassword] = useState("");
   const [birthday, setBirthday] = useState("");
   const [Fullname, setFullname] = useState("");
   const [Email, setEmail] = useState("");
@@ -25,7 +27,7 @@ export default function JoinToday() {
       return "Password must be at least 8 characters";
     }
 
-    const res = await Signup(Email, Fullname, user_id, password, birthday);
+    const res = await Signup(Email, Fullname, sign_id, sign_password, birthday);
     if (!res.signup) {
       setSignupPopup(false);
     }
@@ -212,16 +214,16 @@ export default function JoinToday() {
                       id="username"
                       className="input-join"
                       placeholder="username"
-                      value={user_id}
-                      onChange={(e) => setUser_id(e.target.value)}
+                      value={sign_id}
+                      onChange={(e) => setSignUser_id(e.target.value)}
                     />
                     <input
                       type="password"
                       id="password"
                       className="input-join"
                       placeholder="Password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      value={sign_password}
+                      onChange={(e) => setSignPassword(e.target.value)}
                     />
                     <label
                       id="dob-label"
