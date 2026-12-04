@@ -17,11 +17,11 @@ export default function JoinToday() {
   const { Login, Signup } = useUser();
 
   const handleSignup = async () => {
-    if (!user_id || !password || !Fullname) {
+    if (!sign_id || !sign_password || !Fullname) {
       setLoginErr("Please fill out this field.");
       return;
     }
-    if (password.length < 8) {
+    if (sign_password.length < 8) {
       setLoginErr("Password must be at least 8 characters");
 
       return "Password must be at least 8 characters";
@@ -228,7 +228,7 @@ export default function JoinToday() {
                     <label
                       id="dob-label"
                       for="birthday"
-                      class="block text-sm font-medium mb-1"
+                      className="block text-sm font-medium mb-1"
                     >
                       Date of Birth
                     </label>

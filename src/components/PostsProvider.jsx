@@ -159,9 +159,9 @@ export const PostsProvider = ({ children }) => {
       });
       return res.data;
     },
-    onSuccess: (updatedLikes, { postId }) => {
+    onSuccess: (updatedLikes, postId ) => {
       queryClient.setQueryData(["posts"], (old) =>
-        old?.map((p) => (p._id === postId ? { ...p, likes: updatedLikes } : p)),
+        old?.map((p) => (p._id === postId ? { ...p, likedBy: updatedLikes } : p)),
       );
     },
     onError: (err) => {

@@ -49,8 +49,12 @@ export function PostProfile({ post }) {
         className="flex items-center font-bold mx-2 min-w-0 gap-1"
       >
         <span className="truncate">{postUser?.name}</span>
-        <span className="font-thin text-sm text-gray-500 shrink-0">@{postUser?.userId}</span>
-        <span className="font-thin text-sm text-gray-500 shrink-0">· {moment(post?.createdAt).fromNow()}</span>
+        <span className="font-thin text-sm text-gray-500 shrink-0">
+          @{postUser?.userId}
+        </span>
+        <span className="font-thin text-sm text-gray-500 shrink-0">
+          · {moment(post?.createdAt).fromNow()}
+        </span>
       </Link>
     </>
   );
@@ -94,11 +98,17 @@ export function ActionBtn({ posts }) {
       {RepostPopUp && (
         <div
           className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4"
-          onClick={() => {
-            setRepostPopUp(false);
-          }}
+          // onClick={() => {
+          //   setRepostPopUp(false);
+          // }}
         >
           <div className="z-10">
+            <button className="py-0 px-3 bg-blue-500 rounded-2xl"
+          
+              onClick={() => {
+                setRepostPopUp(false);
+              }}
+            >x</button>
             <ReplayPopup />
           </div>
         </div>
