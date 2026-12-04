@@ -60,7 +60,6 @@ export const UserProvider = ({ children }) => {
 
   const GetUserById = (id) => {
     // console.log(id);
-
     return useQuery({
       queryKey: ["GetUserById", id],
       queryFn: async () => {
@@ -112,11 +111,15 @@ export const UserProvider = ({ children }) => {
     }
   };
 
-  const Signup = async (email, name, userId, password, birthday) => {
+  const Signup = async (email, name, sign_id, sign_password, birthday) => {
     console.log("sign up start");
 
-    if (!email.trim() || !name || !userId || !password || !birthday) return;
-    if (password.length < 8) {
+    if (!email.trim() || !name || !sign_id  || !sign_password || !birthday) {
+
+      console.log("ee");
+      return;
+    }
+    if (sign_password.length < 8) {
       return "Password must be at least 8 characters";
     }
     try {
@@ -125,14 +128,15 @@ export const UserProvider = ({ children }) => {
         {
           email: email,
           name: name,
-          userId: userId,
-          password: password,
+          userId: sign_id,
+          password: sign_password,
           dob: birthday,
         },
         {
           withCredentials: true,
         },
       );
+      console.log(res);
       localStorage.setItem("token", res.data.token);
       setHasToken(true);
       queryClient.invalidateQueries({ queryKey: ["user"] });

@@ -79,7 +79,7 @@ export default function Bookmarks() {
       </div> */}
 
       {/* Count */}
-      {user.bookmarks.length > 0 && (
+      {user.bookmarks?.length > 0 && (
         <div className="px-4 py-2 border-b border-gray-800">
           <p className="text-xs text-gray-500">
             {filtered.length} bookmark{filtered.length !== 1 ? "s" : ""}

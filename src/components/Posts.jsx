@@ -126,7 +126,7 @@ export function ActionBtn({ posts }) {
         <span className="p-1.5 rounded-full group-hover/btn:bg-green-400/10 transition-colors">
           <BiRepost className="text-lg" />
         </span>
-        <span className="">{formatCount(posts?.repostCount)}</span>
+        <span className="">{formatCount(posts?.rePostCount)}</span>
       </button>
       <button
         onClick={() => onLike(posts?._id)}

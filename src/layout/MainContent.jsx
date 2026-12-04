@@ -8,15 +8,15 @@ import Error from "../components/Error";
 
 export default function MainContent() {
   const { PostItems, isPostItemsLoading, errorPostItems } = usePosts();
-  
 
   if (isPostItemsLoading) {
     return <Loading />;
   }
   if (errorPostItems) {
     <div className="md:w-[580px]">
-      return <Error />;{" "}
+      <Error />;{" "}
     </div>;
+    return;
   }
   return (
     <div className="flex flex-col w-full max-w-[580px] min-h-screen border-x border-gray-800 mx-auto">
@@ -26,9 +26,7 @@ export default function MainContent() {
         </PostsProvider>
       </div>
       {PostItems?.map((post) => (
-        <div>
           <PostsAndReplay key={post._id} post={post} />
-        </div>
       ))}
     </div>
   );
