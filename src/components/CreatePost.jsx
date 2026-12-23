@@ -46,7 +46,7 @@ export default function CreatePost({ onPostCreated }) {
 
       <div className="block items-center w-full mx-2">
         <textarea
-          className="border-none focus:outline-none focus:ring-0 w-full min-w-full bg-transparent text-xl py-2"
+          className="border-none focus:outline-none focus:ring-0 w-full bg-transparent text-xl py-2 resize-none"
           type="text"
           value={Description}
           placeholder="what's happening?"

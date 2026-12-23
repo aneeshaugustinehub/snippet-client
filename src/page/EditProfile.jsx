@@ -53,7 +53,7 @@ export default function EditProfile() {
   const updateProfile = async () => {
     if (
       !user_id &&
-      !name &&
+      !fullname &&
       !bio &&
       !location &&
       !website &&

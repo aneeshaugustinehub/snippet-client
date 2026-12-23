@@ -5,7 +5,7 @@ import { FiTrash2 } from "react-icons/fi";
 import { BsThreeDots } from "react-icons/bs";
 import { useUser } from "./UserContext";
 import Loading from "./Loading";
-import { PostProfile, PostImage, ActionBtn } from "./Posts";
+import { PostProfile, PostImage, ActionBtn } from "./PostsElements";
 
 export default function PostsAndReplay({ post, isBookmark }) {
   const { user, GetUserById, AddBookmark } = useUser();
@@ -14,12 +14,12 @@ export default function PostsAndReplay({ post, isBookmark }) {
   const [showConfirm, setShowConfirm] = useState(false);
 
   const { data: postUser = [] } = GetUserById(post?.postedBy);
-  
+
   const handleDelete = () => {
     if (isBookmark) {
       AddBookmark({ userId: user.id, postId: post._id });
       deletePost.mutateAsync(post?._id);
-    }else{
+    } else {
       deletePost.mutateAsync(post?._id);
     }
   };
@@ -32,7 +32,7 @@ export default function PostsAndReplay({ post, isBookmark }) {
       {/* menu button */}
 
       <div className="custom-border pt-2">
-        <div className="flex gap-3">
+        <div className="flex gap-3 overflow-hidden">
           <div className="shrink-0"></div>
           {PostMenu && (
             <div
@@ -43,7 +43,7 @@ export default function PostsAndReplay({ post, isBookmark }) {
                 closedby="any"
                 className={`color dark:bg-gray-900 bg-gray-200  m-auto rounded-lg flex`}
               >
-                {postUser?._id === user.id? (
+                {postUser?._id === user?.id ? (
                   <ul className="rounded-lg">
                     <li className="dropdown-item inline-flex ">
                       <button
@@ -158,7 +158,7 @@ export default function PostsAndReplay({ post, isBookmark }) {
               </dialog>
             </div>
           )}
-          <div className="flex flex-col flex-1">
+          <div className="flex flex-col flex-1 min-w-0">
             {/* postName row */}
             <div className="flex justify-center align-top py-2 mr-4">
               <PostProfile key={post?._id} post={post} />
@@ -237,6 +237,9 @@ export function Replay({ Replay }) {
   const { data: posts = [], isLoading, error } = PostByID(Replay.replayId);
 
   if (isLoading) return <Loading />;
+  if (error?.status === 404 || error?.response?.status === 404) {
+    return <div>This post has been deleted.</div>;
+  }
   if (error) return <div>Error: {error.message}</div>;
   if (!posts) return <div>no post: </div>;
 

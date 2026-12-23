@@ -1,6 +1,6 @@
 import { CiLocationOn } from "react-icons/ci";
 import { Link, useParams } from "react-router-dom";
-import Posts from "../components/Posts";
+import Posts from "../components/PostsElements";
 import { usePosts } from "../components/PostsContext";
 // import axios from "axios";
 // import { useEffect, useState } from "react";
@@ -48,7 +48,7 @@ export default function Profile() {
 
   if (userLoading) {
     return (
-      <div className="flex flex-col md:w-[580px] ">
+      <div className="flex flex-col w-full max-w-[580px] min-h-screen border-x border-gray-800 mx-auto">
         <Loading />
       </div>
     );
@@ -67,7 +67,7 @@ export default function Profile() {
   }
   return (
     <>
-      <div className="flex flex-col md:w-[580px] ">
+      <div className="flex flex-col w-full max-w-[580px] min-h-screen border-x border-gray-800 mx-auto">
         <div className="inline-flex text-xl font-bold p-2 fixed bg-slate-950/70 w-full">
           <Link to="/home">
             <GoArrowLeft />{" "}

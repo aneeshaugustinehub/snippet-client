@@ -1,4 +1,4 @@
-import Posts from "../components/Posts";
+import Posts from "../components/PostsElements";
 import { useParams } from "react-router-dom";
 import { usePosts } from "../components/PostsContext";
 import Loading from "../components/Loading";

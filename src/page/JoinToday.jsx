@@ -9,27 +9,29 @@ export default function JoinToday() {
   const [SignupPopup, setSignupPopup] = useState(false);
   const [user_id, setUser_id] = useState("");
   const [password, setPassword] = useState("");
+  const [sign_id, setSignUser_id] = useState("");
+  const [sign_password, setSignPassword] = useState("");
   const [birthday, setBirthday] = useState("");
   const [Fullname, setFullname] = useState("");
   const [Email, setEmail] = useState("");
   const { Login, Signup } = useUser();
 
   const handleSignup = async () => {
-    if (!user_id || !password || !Fullname) {
+    if (!sign_id || !sign_password || !Fullname) {
       setLoginErr("Please fill out this field.");
       return;
     }
-    if (password.length < 8) {
+    if (sign_password.length < 8) {
       setLoginErr("Password must be at least 8 characters");
 
       return "Password must be at least 8 characters";
     }
 
-    const res = await Signup(Email, Fullname, user_id, password, birthday);
+    const res = await Signup(Email, Fullname, sign_id, sign_password, birthday);
     if (!res.signup) {
       setSignupPopup(false);
-    }
-    else window.location.reload();
+    } else window.location.reload();
+    return
   };
 
   const handleLogin = async () => {
@@ -142,7 +144,10 @@ export default function JoinToday() {
                       className="input-join"
                       placeholder="Password"
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        setLoginErr(false);
+                      }}
                     />
                     {loginErr && (
                       <h1 className=" text-red-500 text-lg">{loginErr}</h1>
@@ -197,7 +202,10 @@ export default function JoinToday() {
                       className="input-join"
                       placeholder="Email"
                       value={Email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        setLoginErr(false);
+                      }}
                     />
                     <input
                       type="Fullname"
@@ -205,28 +213,37 @@ export default function JoinToday() {
                       className="input-join"
                       placeholder="Fullname"
                       value={Fullname}
-                      onChange={(e) => setFullname(e.target.value)}
+                      onChange={(e) => {
+                        setFullname(e.target.value);
+                        setLoginErr(false);
+                      }}
                     />
                     <input
                       type="username"
                       id="username"
                       className="input-join"
                       placeholder="username"
-                      value={user_id}
-                      onChange={(e) => setUser_id(e.target.value)}
+                      value={sign_id}
+                      onChange={(e) => {
+                        setSignUser_id(e.target.value);
+                        setLoginErr(false);
+                      }}
                     />
                     <input
                       type="password"
                       id="password"
                       className="input-join"
                       placeholder="Password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      value={sign_password}
+                      onChange={(e) => {
+                        setSignPassword(e.target.value);
+                        setLoginErr(false);
+                      }}
                     />
                     <label
                       id="dob-label"
                       for="birthday"
-                      class="block text-sm font-medium mb-1"
+                      className="block text-sm font-medium mb-1"
                     >
                       Date of Birth
                     </label>

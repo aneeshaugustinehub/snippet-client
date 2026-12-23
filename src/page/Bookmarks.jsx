@@ -39,7 +39,7 @@ export default function Bookmarks() {
   });
 
   return (
-    <div className="flex flex-col w-full max-w-[580px] min-h-screen border-x border-gray-800">
+    <div className="flex flex-col w-full max-w-[580px] min-h-screen border-x border-gray-800 mx-auto">
       {/* Header */}
       <div className="sticky top-0 z-10 dark:bg-black/80 bg-white/80 backdrop-blur-sm px-4 py-3.5 border-b border-gray-800 flex justify-between items-center">
         <h1 className="text-xl font-bold text-black dark:text-white">
@@ -79,7 +79,7 @@ export default function Bookmarks() {
       </div> */}
 
       {/* Count */}
-      {user.bookmarks.length > 0 && (
+      {user.bookmarks?.length > 0 && (
         <div className="px-4 py-2 border-b border-gray-800">
           <p className="text-xs text-gray-500">
             {filtered.length} bookmark{filtered.length !== 1 ? "s" : ""}

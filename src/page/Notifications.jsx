@@ -5,7 +5,6 @@ import { HiOutlineAtSymbol } from "react-icons/hi";
 import { RiUserFollowLine } from "react-icons/ri";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useUser } from "../components/UserContext";
 import axios from "axios";
 
 // import { notifications } from "../components/DemoData";
@@ -62,10 +61,8 @@ function timeAgo(date) {
 }
 
 function NotifItem({ n, onRead }) {
-  const { GetUserById } = useUser();
-
   const { Icon, color, bg } = iconMap[n.type] ?? iconMap.like;
-  const { data: user = [] } = GetUserById(n.from._id);
+  const user = n.from;
   
 
   return (

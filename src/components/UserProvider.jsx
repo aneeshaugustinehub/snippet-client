@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { UserContext } from "./UserContext";
 import axios from "axios";
 import { useQueryClient, useMutation, useQuery } from "@tanstack/react-query";
@@ -21,17 +22,18 @@ export const UserProvider = ({ children }) => {
     },
     retry: false,
   });
-  const token = localStorage.getItem("token");
+  const [hasToken, setHasToken] = useState(() => !!localStorage.getItem("token"));
   const {
     data: user,
     isLoading: userIsLoading,
     error: userError,
   } = useQuery({
     queryKey: ["user"],
-    enabled: !!token,
+    enabled: hasToken,
 
     queryFn: async () => {
       try {
+        const token = localStorage.getItem("token");
         const res = await axios.get(USER_URL + "getMe", {
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -39,6 +41,7 @@ export const UserProvider = ({ children }) => {
       } catch (err) {
         if (err.response?.status === 401) {
           localStorage.removeItem("token"); // expired or invalid token
+          setHasToken(false);
         }
         throw err;
       }
@@ -57,7 +60,6 @@ export const UserProvider = ({ children }) => {
 
   const GetUserById = (id) => {
     // console.log(id);
-
     return useQuery({
       queryKey: ["GetUserById", id],
       queryFn: async () => {
@@ -98,20 +100,24 @@ export const UserProvider = ({ children }) => {
           "Content-Type": "multipart/form-data",
         },
       });
+      queryClient.invalidateQueries({ queryKey: ["user"] });
+      queryClient.invalidateQueries({ queryKey: ["userByUsername"] });
     } catch (error) {
-      if (error.code === 409) {
+      if (error.response?.status === 409) {
         let userExcited = true;
         return userExcited;
       }
-      console.error("EditUserProfile error", error.code);
+      console.error("EditUserProfile error", error.response?.status || error.message);
     }
   };
 
-  const Signup = async (email, name, userId, password, birthday) => {
+  const Signup = async (email, name, sign_id, sign_password, birthday) => {
     console.log("sign up start");
 
-    if (!email.trim() || !name || !userId || !password || !birthday) return;
-    if (password.length < 8) {
+    if (!email.trim() || !name || !sign_id  || !sign_password || !birthday) {
+      return;
+    }
+    if (sign_password.length < 8) {
       return "Password must be at least 8 characters";
     }
     try {
@@ -120,17 +126,18 @@ export const UserProvider = ({ children }) => {
         {
           email: email,
           name: name,
-          userId: userId,
-          password: password,
+          userId: sign_id,
+          password: sign_password,
           dob: birthday,
         },
         {
           withCredentials: true,
         },
       );
-      console.log("Signup", res.data.token);
+      console.log(res);
       localStorage.setItem("token", res.data.token);
-      queryClient.setQueryData(["user"], res.data.user);
+      setHasToken(true);
+      queryClient.invalidateQueries({ queryKey: ["user"] });
       return res.data;
     } catch (error) {
       if (error) {
@@ -144,8 +151,9 @@ export const UserProvider = ({ children }) => {
   const Login = async (userId, password) => {
     try {
       const res = await axios.post(USER_URL + "login", { userId, password });
-      console.log("login", res.data.token);
       localStorage.setItem("token", res.data.token);
+      setHasToken(true);
+      await queryClient.invalidateQueries({ queryKey: ["user"] });
       return { success: true };
     } catch (error) {
       console.error("Login error:", error); // shows the real cause
@@ -158,7 +166,8 @@ export const UserProvider = ({ children }) => {
 
   const logout = () => {
     localStorage.removeItem("token");
-    // setUser(null);
+    setHasToken(false);
+    queryClient.clear();
   };
 
   const { mutate: AddBookmark } = useMutation({

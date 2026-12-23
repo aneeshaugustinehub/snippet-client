@@ -1,4 +1,4 @@
-import Posts, { ActionBtn, PostImage } from "../components/Posts";
+import Posts, { ActionBtn, PostImage } from "../components/PostsElements";
 import { useParams } from "react-router-dom";
 import { usePosts } from "../components/PostsContext";
 import Loading from "../components/Loading";

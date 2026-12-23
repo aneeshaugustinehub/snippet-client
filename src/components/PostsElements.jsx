@@ -18,10 +18,8 @@ export function PostImage({ posts }) {
     <Link to={`/full/${posts?._id}`}>
       {posts?.imagePath && (
         <img
-          className="max-h-dvh object-contain cursor-pointer justify-center items-center"
+          className="w-full max-h-[500px] object-contain cursor-pointer rounded-2xl"
           src={POST_IMAGE_URL + posts?.imagePath}
-          width={1500}
-          height={1500}
           alt=""
         />
       )}
@@ -37,6 +35,13 @@ export function PostProfile({ post }) {
   const avatar = postUser?.profilePic
     ? BASE_URL + postUser?.profilePic
     : "/favicon.svg";
+  if (!postUser.userId) {
+    return (
+      <>
+        <span className="font-bold">@Deleted User</span>
+      </>
+    );
+  }
   return (
     <>
       <img
@@ -44,19 +49,19 @@ export function PostProfile({ post }) {
         alt=""
         width={30}
         height={30}
-        className="flex rounded-full justify-center h-10 w-10 object-cover"
+        className="rounded-full shrink-0 h-10 w-10 object-cover"
       />
       <Link
         to={`/${postUser?.userId}`}
-        className="flex justify-center font-bold mx-2"
+        className="flex items-center font-bold mx-2 min-w-0 gap-1"
       >
-        {postUser?.name}
-        <p className="font-thin text-sm text-gray-500 mx-2">
+        <span className="truncate">{postUser?.name}</span>
+        <span className="font-thin text-sm text-gray-500 shrink-0">
           @{postUser?.userId}
-        </p>{" "}
-        <p className="font-thin text-sm text-gray-500">
-          {moment(post?.createdAt).fromNow()}{" "}
-        </p>
+        </span>
+        <span className="font-thin text-sm text-gray-500 shrink-0">
+          · {moment(post?.createdAt).fromNow()}
+        </span>
       </Link>
     </>
   );
@@ -96,30 +101,32 @@ export function ActionBtn({ posts }) {
   }
 
   return (
-    <div className="flex items-center gap-16 my-1">
+    <div className="flex items-center gap-6 my-1">
       {RepostPopUp && (
         <div
           className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4"
-          onClick={() => {
-            setRepostPopUp(false);
-          }}
+          // onClick={() => {
+          //   setRepostPopUp(false);
+          // }}
         >
           <div className="z-10">
+            <button
+              className="py-0 px-3 bg-blue-500 rounded-2xl"
+              onClick={() => {
+                setRepostPopUp(false);
+              }}
+            >
+              x
+            </button>
             <ReplayPopup />
           </div>
         </div>
       )}
       <button
-        onClick={() => {
-          setRepostPopUp(true);
-        }}
+        onClick={() => setRepostPopUp(true)}
         className="flex items-center text-gray-500 hover:text-sky-400 group/btn transition-colors"
       >
-        <span
-          className="p-1.5 round
-      <button
-        onClick={() => {ed-full group-hover/btn:bg-sky-400/10 transition-colors"
-        >
+        <span className="p-1.5 rounded-full group-hover/btn:bg-sky-400/10 transition-colors">
           <BiMessageRounded className="text-base" />
         </span>
         <span className="">{formatCount(posts?.commentCount)}</span>
@@ -128,7 +135,7 @@ export function ActionBtn({ posts }) {
         <span className="p-1.5 rounded-full group-hover/btn:bg-green-400/10 transition-colors">
           <BiRepost className="text-lg" />
         </span>
-        <span className="">{formatCount(posts?.repostCount)}</span>
+        <span className="">{formatCount(posts?.rePostCount)}</span>
       </button>
       <button
         onClick={() => onLike(posts?._id)}
@@ -196,7 +203,7 @@ export default function Posts({ post }) {
   return (
     <>
       <div className="custom-border pt-2">
-        <div className="flex gap-3">
+        <div className="flex gap-3 overflow-hidden">
           <div className="shrink-0"></div>
           {PostMenu && (
             <div
@@ -322,7 +329,7 @@ export default function Posts({ post }) {
               </dialog>
             </div>
           )}
-          <div className="flex flex-col flex-1">
+          <div className="flex flex-col flex-1 min-w-0">
             {/* postName row */}
             <div className="flex justify-center align-top py-2">
               <PostProfile key={post?._id} post={post} />

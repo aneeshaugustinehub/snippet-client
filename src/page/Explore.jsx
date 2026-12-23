@@ -48,20 +48,22 @@ export default function Explore() {
   const { users, usersError, usersIsLoading } = useUser();
 
   const [activeTab, setActiveTab] = useState("For you");
+  const [searchResults, setSearchResults] = useState([]);
   const handleSearch = async (value) => {
+    const q = value.trim();
+    if (!q) return;
     try {
       const res = await axios.get(BASE_URL + `users/search/`, {
-        params: { q: value },
+        params: { q },
       });
       if (res.data) {
+        setSearchResults(res.data);
         setActiveTab("Search");
-        return res.data;
       }
     } catch (error) {
       console.log(error);
     }
   };
-  console.log(handleSearch);
 
   return (
     <div className="flex flex-col w-full max-w-[580px] min-h-screen border-x border-gray-800">
@@ -99,13 +101,7 @@ export default function Explore() {
       </div>
       {/* For you */}{" "}
       {activeTab === "Search" && (
-        <>
-          <Connect
-            users={{ }}
-            // usersError={usersError}
-            // usersIsLoading={usersIsLoading}
-          />
-        </>
+        <Connect users={searchResults} />
       )}
       {activeTab === "For you" && (
         <>
