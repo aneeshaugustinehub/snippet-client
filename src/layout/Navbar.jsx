@@ -263,7 +263,6 @@ export default function NavBar() {
           </Link>
         </header>
       )}
-
       {/* ── Mobile bottom navbar (hidden on md+) ── */}
       {user && (
         <nav className="bottom-navbar">
