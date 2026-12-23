@@ -35,6 +35,13 @@ export function PostProfile({ post }) {
   const avatar = postUser?.profilePic
     ? BASE_URL + postUser?.profilePic
     : "/favicon.svg";
+  if (!postUser.userId) {
+    return (
+      <>
+        <span className="font-bold">@Deleted User</span>
+      </>
+    );
+  }
   return (
     <>
       <img
@@ -103,12 +110,14 @@ export function ActionBtn({ posts }) {
           // }}
         >
           <div className="z-10">
-            <button className="py-0 px-3 bg-blue-500 rounded-2xl"
-          
+            <button
+              className="py-0 px-3 bg-blue-500 rounded-2xl"
               onClick={() => {
                 setRepostPopUp(false);
               }}
-            >x</button>
+            >
+              x
+            </button>
             <ReplayPopup />
           </div>
         </div>

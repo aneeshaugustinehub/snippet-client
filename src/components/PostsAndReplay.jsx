@@ -5,7 +5,7 @@ import { FiTrash2 } from "react-icons/fi";
 import { BsThreeDots } from "react-icons/bs";
 import { useUser } from "./UserContext";
 import Loading from "./Loading";
-import { PostProfile, PostImage, ActionBtn } from "./Posts";
+import { PostProfile, PostImage, ActionBtn } from "./PostsElements";
 
 export default function PostsAndReplay({ post, isBookmark }) {
   const { user, GetUserById, AddBookmark } = useUser();

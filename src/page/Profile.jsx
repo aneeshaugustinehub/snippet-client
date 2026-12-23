@@ -1,6 +1,6 @@
 import { CiLocationOn } from "react-icons/ci";
 import { Link, useParams } from "react-router-dom";
-import Posts from "../components/Posts";
+import Posts from "../components/PostsElements";
 import { usePosts } from "../components/PostsContext";
 // import axios from "axios";
 // import { useEffect, useState } from "react";
