@@ -115,8 +115,6 @@ export const UserProvider = ({ children }) => {
     console.log("sign up start");
 
     if (!email.trim() || !name || !sign_id  || !sign_password || !birthday) {
-
-      console.log("ee");
       return;
     }
     if (sign_password.length < 8) {
