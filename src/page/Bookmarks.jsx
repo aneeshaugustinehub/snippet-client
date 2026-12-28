@@ -79,7 +79,7 @@ export default function Bookmarks() {
       </div> */}
 
       {/* Count */}
-      {user.bookmarks?.length > 0 && (
+      {user?.bookmarks?.length > 0 && (
         <div className="px-4 py-2 border-b border-gray-800">
           <p className="text-xs text-gray-500">
             {filtered.length} bookmark{filtered.length !== 1 ? "s" : ""}
@@ -108,7 +108,7 @@ export default function Bookmarks() {
                   <button
                     className="justify-center w-24 border rounded-xl border-gray-600 text-black dark:text-white hover:border-red-500 hover:text-red-500"
                     onClick={() =>
-                      AddBookmark({ userId: user._id, postId: b })
+                      AddBookmark({ userId: user?._id, postId: b })
                     }
                   >
                     Delete Bookmark

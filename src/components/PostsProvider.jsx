@@ -7,6 +7,7 @@ const BASE_URL = import.meta.env.VITE_BASE_URL;
 const POST_URL = BASE_URL + "posts/";
 const POST_REPLAY_URL = BASE_URL + "posts/replay/";
 const POST_LIKE_URL = BASE_URL + "posts/like/";
+const POST_REPOST_URL = BASE_URL + "posts/repost/";
 
 export const PostsProvider = ({ children }) => {
   const { user } = useUser();
@@ -170,6 +171,27 @@ export const PostsProvider = ({ children }) => {
 
     },
   });
+  const { mutate: rePosts } = useMutation({
+    mutationFn: async (id ) => {
+      const token = localStorage.getItem("token");
+      const res = await axios.post(POST_REPOST_URL + id, null, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      return res.data;
+    },
+    onSuccess: (updatedLikes, postId ) => {
+      queryClient.setQueryData(["posts"], (old) =>
+        old?.map((p) => (p._id === postId ? { ...p, likedBy: updatedLikes } : p)),
+      );
+    },
+    onError: (err) => {
+      console.log(err);
+      return "Something went wrong"
+
+    },
+  });
 
   return (
     <PostsContext.Provider
@@ -184,6 +206,7 @@ export const PostsProvider = ({ children }) => {
         usePostsByUser,
         PostByID,
         likePost,
+        rePosts,
       }}
     >
       {children}

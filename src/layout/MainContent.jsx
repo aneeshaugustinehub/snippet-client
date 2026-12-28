@@ -13,10 +13,11 @@ export default function MainContent() {
     return <Loading />;
   }
   if (errorPostItems) {
-    <div className="md:w-[580px]">
+      return(
+        <div className="md:w-[580px]">
       <Error />;{" "}
-    </div>;
-    return;
+    </div>
+    )
   }
   return (
     <div className="flex flex-col w-full max-w-[580px] min-h-screen border-x border-gray-800 mx-auto">

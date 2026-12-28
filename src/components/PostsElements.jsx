@@ -70,20 +70,33 @@ export function PostProfile({ post }) {
 export function ActionBtn({ posts }) {
   const navigate = useNavigate();
 
-  const { likePost } = usePosts();
+  const { likePost ,rePosts } = usePosts();
   const { user, AddBookmark } = useUser();
   const [RepostPopUp, setRepostPopUp] = useState(false);
 
   const serverLiked = user?.likedPosts.some(
     (id) => id.toString() === posts?._id,
   );
+  
+  const serverRePosts = user?.rePosts.some(
+    (id) => id.toString() === posts?._id,
+  );
+
   const [isLiked, setIsLiked] = useState(serverLiked);
+  const [isRePosts, setIsRePosts] = useState(serverRePosts);
   const onLike = (id) => {
     if (!user) {
       navigate("/login");
     }
     setIsLiked((prev) => !prev);
     likePost(id);
+  };
+  const onRePosts = (id) => {
+    if (!user) {
+      navigate("/login");
+    }
+    setIsRePosts((prev) => !prev);
+    rePosts(id);
   };
   const isBookmarked = user?.bookmarks.some(
     (id) => id.toString() === posts?._id,
@@ -131,11 +144,14 @@ export function ActionBtn({ posts }) {
         </span>
         <span className="">{formatCount(posts?.commentCount)}</span>
       </button>
-      <button className="flex items-center text-gray-500 hover:text-green-400 group/btn transition-colors">
-        <span className="p-1.5 rounded-full group-hover/btn:bg-green-400/10 transition-colors">
+      <button className="flex items-center text-gray-500 hover:text-green-400 group/btn transition-colors"
+              onClick={() => onRePosts(posts?._id)}
+>
+      
+        <span className={`p-1.5 rounded-full group-hover/btn:bg-green-400/10 transition-colors ${isRePosts ? "text-pink-500" : "text-gray-500 hover:text-pink-500"}`}>
           <BiRepost className="text-lg" />
         </span>
-        <span className="">{formatCount(posts?.rePostCount)}</span>
+        <span className="">{formatCount(posts?.rePosts.length)}</span>
       </button>
       <button
         onClick={() => onLike(posts?._id)}

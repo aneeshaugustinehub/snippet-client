@@ -17,7 +17,7 @@ export default function JoinToday() {
   const { Login, Signup } = useUser();
 
   const handleSignup = async () => {
-    if (!sign_id || !sign_password || !Fullname) {
+    if (!sign_id || !sign_password || !Fullname || !Email || !birthday) {
       setLoginErr("Please fill out this field.");
       return;
     }
