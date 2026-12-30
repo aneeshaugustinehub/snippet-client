@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { CiLocationOn } from "react-icons/ci";
 import { Link, useParams } from "react-router-dom";
 import Posts from "../components/PostsElements";
@@ -15,7 +16,7 @@ export default function Profile() {
   const BASE_URL = import.meta.env.VITE_BASE_URL;
   // const [profile, setProfile] = useState();
   const { username } = useParams();
-  const { usePostsByUser } = usePosts();
+  const { usePostsByUser, PostsByIDs } = usePosts();
   const navigate = useNavigate();
 
   // useEffect(() => {
@@ -33,11 +34,31 @@ export default function Profile() {
   } = GetUserByUsername(username);
 
   // console.log("userdata",userData,"user",user);
+
+  const {
+    data: repostsByUser = [],
+    isLoading: repostLoading,
+    error: repostError,
+  } = PostsByIDs(userData?.rePosts);
+
   const {
     data: postsByUser = [],
     isLoading: postLoading,
     error: postError,
   } = usePostsByUser(userData?._id);
+
+  const allPosts = useMemo(() => {
+    const merged = [...(postsByUser ?? []), ...(repostsByUser ?? [])];
+    const unique = Array.from(
+      new Map(merged.map((post) => [post._id, post])).values(),
+    );
+    return unique.sort(
+      (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
+    );
+  }, [postsByUser, repostsByUser]);
+
+  const isPostsLoading = postLoading || repostLoading;
+  const hasPostsError = (postError || repostError) && allPosts.length === 0;
 
   const bannerImage = userData?.bannerPic
     ? BASE_URL + "profilesImage/" + userData?.bannerPic
@@ -190,17 +211,16 @@ export default function Profile() {
                 </div>
               </div>
             </div>
-            {postLoading && <Loading />}
-            {postError && (
+            {isPostsLoading && <Loading />}
+            {!isPostsLoading && hasPostsError && (
               <>
                 <div className="flex justify-center items-center py-4">
                   <h1>no posts </h1>
                 </div>
               </>
             )}
-            {!postLoading &&
-              !postError &&
-              postsByUser?.map((post) => <Posts key={post._id} post={post} />)}
+            {!isPostsLoading &&
+              allPosts.map((post) => <Posts key={post._id} post={post} />)}
           </div>
         </div>
       </div>

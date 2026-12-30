@@ -1,6 +1,11 @@
 import axios from "axios";
 import { PostsContext } from "./PostsContext";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useUser } from "./UserContext";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
@@ -57,7 +62,23 @@ export const PostsProvider = ({ children }) => {
       },
     });
   };
-
+  const PostsByIDs = (ids = []) => {
+    return useQueries({
+      queries: (ids ?? []).map((id) => ({
+        queryKey: ["PostByID", id],
+        queryFn: async () => {
+          const res = await axios.get(POST_URL + id);
+          return res.data.posts;
+        },
+        enabled: !!id,
+      })),
+      combine: (results) => ({
+        data: results.map((r) => r.data).filter(Boolean),
+        isLoading: results.some((r) => r.isPending),
+        error: results.find((r) => r.error)?.error ?? null,
+      }),
+    });
+  };
   const useGetReplay = (id) => {
     // console.log(id);
     return useQuery({
@@ -212,6 +233,7 @@ export const PostsProvider = ({ children }) => {
         PostByID,
         likePost,
         rePosts,
+        PostsByIDs,
       }}
     >
       {children}

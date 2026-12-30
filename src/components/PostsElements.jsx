@@ -97,7 +97,7 @@ export function ActionBtn({ posts }) {
     setOptimisticRePost(!isRePosts);
     rePosts(id);
   };
-  const isBookmarked = user?.bookmarks.some(
+  const isBookmarked = user?.bookmarks?.some(
     (id) => id.toString() === posts?._id,
   );
   const onClickBookmark = (postId) => {
@@ -150,7 +150,7 @@ export function ActionBtn({ posts }) {
         >
           <BiRepost className="text-lg" />
         </span>
-        <span className="">{formatCount(posts?.rePosts.length)}</span>
+        <span className="">{formatCount(posts?.rePosts?.length ?? 0)}</span>
       </button>
       <button
         onClick={() => onLike(posts?._id)}
@@ -163,7 +163,7 @@ export function ActionBtn({ posts }) {
             <AiOutlineHeart className="text-base" />
           )}
         </span>
-        <span className="">{formatCount(posts?.likedBy.length)}</span>
+        <span className="">{formatCount(posts?.likedBy?.length ?? 0)}</span>
       </button>
       <div className="ml-auto flex">
         <CopyLinkButton
@@ -225,7 +225,7 @@ export default function Posts({ post }) {
                 closedby="any"
                 className={`color dark:bg-gray-900 bg-gray-200  m-auto rounded-lg flex`}
               >
-                {postUser?._id === user._id ? (
+                {postUser?._id === user?._id ? (
                   <ul className="rounded-lg">
                     <li className="dropdown-item inline-flex ">
                       <button
