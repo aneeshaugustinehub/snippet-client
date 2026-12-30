@@ -60,6 +60,9 @@ export const PostsProvider = ({ children }) => {
         const res = await axios.get(POST_URL + id);
         return res.data.posts;
       },
+      enabled: !!id,
+      retry: (failureCount, error) =>
+        error?.response?.status !== 404 && failureCount < 3,
     });
   };
   const PostsByIDs = (ids = []) => {
@@ -67,10 +70,17 @@ export const PostsProvider = ({ children }) => {
       queries: (ids ?? []).map((id) => ({
         queryKey: ["PostByID", id],
         queryFn: async () => {
-          const res = await axios.get(POST_URL + id);
-          return res.data.posts;
+          try {
+            const res = await axios.get(POST_URL + id);
+            return res.data.posts ?? null;
+          } catch (error) {
+            if (error?.response?.status === 404) return null;
+            throw error;
+          }
         },
         enabled: !!id,
+        retry: (failureCount, error) =>
+          error?.response?.status !== 404 && failureCount < 3,
       })),
       combine: (results) => ({
         data: results.map((r) => r.data).filter(Boolean),
