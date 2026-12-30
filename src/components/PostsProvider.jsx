@@ -151,7 +151,7 @@ export const PostsProvider = ({ children }) => {
   });
 
   const { mutate: likePost } = useMutation({
-    mutationFn: async (id ) => {
+    mutationFn: async (id) => {
       const token = localStorage.getItem("token");
       const res = await axios.post(POST_LIKE_URL + id, null, {
         headers: {
@@ -160,19 +160,20 @@ export const PostsProvider = ({ children }) => {
       });
       return res.data;
     },
-    onSuccess: (updatedLikes, postId ) => {
+    onSuccess: (updatedLikes, postId) => {
       queryClient.setQueryData(["posts"], (old) =>
-        old?.map((p) => (p._id === postId ? { ...p, likedBy: updatedLikes } : p)),
+        old?.map((p) =>
+          p._id === postId ? { ...p, likedBy: updatedLikes } : p,
+        ),
       );
     },
     onError: (err) => {
       console.log(err);
-      return "Something went wrong"
-
+      return "Something went wrong";
     },
   });
   const { mutate: rePosts } = useMutation({
-    mutationFn: async (id ) => {
+    mutationFn: async (id) => {
       const token = localStorage.getItem("token");
       const res = await axios.post(POST_REPOST_URL + id, null, {
         headers: {
@@ -181,15 +182,19 @@ export const PostsProvider = ({ children }) => {
       });
       return res.data;
     },
-    onSuccess: (updatedLikes, postId ) => {
+    onSuccess: (updatedRePost, postId) => {
       queryClient.setQueryData(["posts"], (old) =>
-        old?.map((p) => (p._id === postId ? { ...p, likedBy: updatedLikes } : p)),
+        old?.map((p) =>
+          p._id === postId ? { ...p, rePosts: updatedRePost } : p,
+        ),
       );
+      queryClient.invalidateQueries({ queryKey: ["user"] });
+      queryClient.invalidateQueries({ queryKey: ["postsByUser"] });
+      queryClient.invalidateQueries({ queryKey: ["PostByID", postId] });
     },
     onError: (err) => {
       console.log(err);
-      return "Something went wrong"
-
+      return "Something went wrong";
     },
   });
 

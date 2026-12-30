@@ -70,41 +70,38 @@ export function PostProfile({ post }) {
 export function ActionBtn({ posts }) {
   const navigate = useNavigate();
 
-  const { likePost ,rePosts } = usePosts();
+  const { likePost, rePosts } = usePosts();
   const { user, AddBookmark } = useUser();
   const [RepostPopUp, setRepostPopUp] = useState(false);
 
-  const serverLiked = user?.likedPosts.some(
+  const serverLiked = user?.likedPosts?.some(
     (id) => id.toString() === posts?._id,
   );
-  
-  const serverRePosts = user?.rePosts.some(
+  const serverRePosts = user?.rePosts?.some(
     (id) => id.toString() === posts?._id,
   );
 
-  const [isLiked, setIsLiked] = useState(serverLiked);
-  const [isRePosts, setIsRePosts] = useState(serverRePosts);
+  const [optimisticLiked, setOptimisticLiked] = useState(null);
+  const [optimisticRePost, setOptimisticRePost] = useState(null);
+
+  const isLiked = optimisticLiked ?? serverLiked;
+  const isRePosts = optimisticRePost ?? serverRePosts;
+
   const onLike = (id) => {
-    if (!user) {
-      navigate("/login");
-    }
-    setIsLiked((prev) => !prev);
+    if (!user) return navigate("/login");
+    setOptimisticLiked(!isLiked);
     likePost(id);
   };
   const onRePosts = (id) => {
-    if (!user) {
-      navigate("/login");
-    }
-    setIsRePosts((prev) => !prev);
+    if (!user) return navigate("/login");
+    setOptimisticRePost(!isRePosts);
     rePosts(id);
   };
   const isBookmarked = user?.bookmarks.some(
     (id) => id.toString() === posts?._id,
   );
   const onClickBookmark = (postId) => {
-    if (!user) {
-      navigate("/login");
-    }
+    if (!user) return navigate("/login");
     AddBookmark({ userId: user._id, postId: postId });
   };
 
@@ -144,11 +141,13 @@ export function ActionBtn({ posts }) {
         </span>
         <span className="">{formatCount(posts?.commentCount)}</span>
       </button>
-      <button className="flex items-center text-gray-500 hover:text-green-400 group/btn transition-colors"
-              onClick={() => onRePosts(posts?._id)}
->
-      
-        <span className={`p-1.5 rounded-full group-hover/btn:bg-green-400/10 transition-colors ${isRePosts ? "text-pink-500" : "text-gray-500 hover:text-pink-500"}`}>
+      <button
+        className="flex items-center text-gray-500 hover:text-green-400 group/btn transition-colors"
+        onClick={() => onRePosts(posts?._id)}
+      >
+        <span
+          className={`p-1.5 rounded-full group-hover/btn:bg-green-400/10 transition-colors ${isRePosts ? "text-pink-500" : "text-gray-500 hover:text-pink-500"}`}
+        >
           <BiRepost className="text-lg" />
         </span>
         <span className="">{formatCount(posts?.rePosts.length)}</span>
@@ -164,11 +163,7 @@ export function ActionBtn({ posts }) {
             <AiOutlineHeart className="text-base" />
           )}
         </span>
-        <span className="">
-          {formatCount(
-            posts?.likedBy.length + (isLiked ? 1 : 0) - (serverLiked ? 1 : 0),
-          )}
-        </span>
+        <span className="">{formatCount(posts?.likedBy.length)}</span>
       </button>
       <div className="ml-auto flex">
         <CopyLinkButton
