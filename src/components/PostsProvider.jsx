@@ -103,6 +103,7 @@ export const PostsProvider = ({ children }) => {
         // console.log(res.data.posts);
         return res.data.posts;
       },
+      enabled: !!id,
     });
   };
 
@@ -148,7 +149,7 @@ export const PostsProvider = ({ children }) => {
     mutationFn: async ({ postId, ReplayText, ReplayImage }) => {
       const token = localStorage.getItem("token");
       const formData = new FormData();
-      formData.append("postedBy", user._id);
+      formData.append("postedBy", user?.id ?? user?._id ?? "");
       formData.append("replayText", ReplayText);
       formData.append("PostImage", ReplayImage);
 
@@ -159,10 +160,11 @@ export const PostsProvider = ({ children }) => {
         },
       });
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["Replay"],
-      });
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ["Replay"] });
+      queryClient.invalidateQueries({ queryKey: ["posts"] });
+      queryClient.invalidateQueries({ queryKey: ["postsByUser"] });
+      queryClient.invalidateQueries({ queryKey: ["PostByID", variables?.postId] });
     },
   });
 

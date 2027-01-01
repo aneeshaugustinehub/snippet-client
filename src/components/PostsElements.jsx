@@ -29,12 +29,20 @@ export function PostImage({ posts }) {
 export function PostProfile({ post }) {
   const { GetUserById } = useUser();
 
-  const { data: postUser = [] } = GetUserById(post?.postedBy);
+  const { data: postUser, isLoading } = GetUserById(post?.postedBy);
 
   const BASE_URL = import.meta.env.VITE_BASE_URL + "profilesImage/";
   const avatar = postUser?.profilePic
     ? BASE_URL + postUser?.profilePic
     : "/favicon.svg";
+  if (isLoading) {
+    return (
+      <div className="flex items-center gap-2 mx-2">
+        <div className="h-10 w-10 rounded-full bg-gray-800 animate-pulse shrink-0" />
+        <div className="h-4 w-28 rounded bg-gray-800 animate-pulse" />
+      </div>
+    );
+  }
   if (!postUser?.userId) {
     return (
       <>
@@ -68,16 +76,11 @@ export function PostProfile({ post }) {
 }
 
 export function ActionBtn({ posts }) {
-
-  const { useGetReplay } = usePosts();
-
   const navigate = useNavigate();
 
   const { likePost, rePosts } = usePosts();
   const { user, AddBookmark } = useUser();
   const [RepostPopUp, setRepostPopUp] = useState(false);
-
-  const { data: comment = [] } = useGetReplay(posts?._id);
 
   const serverLiked = user?.likedPosts?.some(
     (id) => id.toString() === posts?._id,
@@ -133,18 +136,24 @@ export function ActionBtn({ posts }) {
             >
               x
             </button>
-            <ReplayPopup />
+            <ReplayPopup
+              postId={posts?._id}
+              onClose={() => setRepostPopUp(false)}
+            />
           </div>
         </div>
       )}
       <button
-        onClick={() => setRepostPopUp(true)}
+        onClick={() => {
+          if (!user) return navigate("/login");
+          setRepostPopUp(true);
+        }}
         className="flex items-center text-gray-500 hover:text-sky-400 group/btn transition-colors"
       >
         <span className="p-1.5 rounded-full group-hover/btn:bg-sky-400/10 transition-colors">
           <BiMessageRounded className="text-base" />
         </span>
-        <span className="">{formatCount(comment.length)}</span>
+        <span className="">{formatCount(posts?.commentCount ?? 0)}</span>
       </button>
       <button
         className="flex items-center text-gray-500 hover:text-green-400 group/btn transition-colors"
@@ -191,11 +200,11 @@ export function ActionBtn({ posts }) {
     </div>
   );
 }
-export function ReplayPopup() {
+export function ReplayPopup({ postId, onClose }) {
   return (
     <>
       <div className="color">
-        <CreatePost />
+        <CreatePost replyToId={postId} onPostCreated={onClose} />
       </div>
     </>
   );

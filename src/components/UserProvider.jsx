@@ -66,6 +66,9 @@ export const UserProvider = ({ children }) => {
         const res = await axios.get(USER_ID_URL + id);
         return res.data;
       },
+      enabled: !!id,
+      retry: (failureCount, error) =>
+        error?.response?.status !== 404 && failureCount < 3,
     });
   };
 

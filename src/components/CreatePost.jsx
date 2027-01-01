@@ -4,10 +4,10 @@ import { FaRegSmile } from "react-icons/fa";
 import { useUser } from "./UserContext";
 import { usePosts } from "./PostsContext";
 
-export default function CreatePost({ onPostCreated }) {
+export default function CreatePost({ onPostCreated, replyToId }) {
   const BASE_URL = import.meta.env.VITE_BASE_URL + "profilesImage/";
 
-  const { CreatePost } = usePosts();
+  const { CreatePost, CreateReplay } = usePosts();
   const { user } = useUser();
   const [Description, setDescription] = useState("");
   const [PostImage, setPostImage] = useState();
@@ -26,12 +26,22 @@ export default function CreatePost({ onPostCreated }) {
     setPostImage(file);
   };
 
-  const PostHandle = async () => {
+  const PostHandle = () => {
     if (!Description && !PostImage) return;
-    await CreatePost({ Description, PostImage });
-    setDescription("");
-    setPostImagePreview(null);
-    onPostCreated?.();
+    const resetAndClose = () => {
+      setDescription("");
+      setPostImage(undefined);
+      setPostImagePreview(null);
+      onPostCreated?.();
+    };
+    if (replyToId) {
+      CreateReplay(
+        { postId: replyToId, ReplayText: Description, ReplayImage: PostImage },
+        { onSuccess: resetAndClose },
+      );
+      return;
+    }
+    CreatePost({ Description, PostImage }, { onSuccess: resetAndClose });
   };
 
   return (
@@ -49,7 +59,7 @@ export default function CreatePost({ onPostCreated }) {
           className="border-none focus:outline-none focus:ring-0 w-full bg-transparent text-xl py-2 resize-none"
           type="text"
           value={Description}
-          placeholder="what's happening?"
+          placeholder={replyToId ? "Post your reply" : "what's happening?"}
           onChange={(value) => setDescription(value.target.value)}
         />
         <img
@@ -80,7 +90,7 @@ export default function CreatePost({ onPostCreated }) {
             className="color-btn px-4 py-1 rounded-2xl ml-auto font-bold"
             onClick={PostHandle}
           >
-            post
+            {replyToId ? "reply" : "post"}
           </button>
         </div>
       </div>
