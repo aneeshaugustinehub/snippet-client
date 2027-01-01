@@ -17,21 +17,31 @@ export default function JoinToday() {
   const { Login, Signup } = useUser();
 
   const handleSignup = async () => {
-    if (!sign_id || !sign_password || !Fullname || !Email || !birthday) {
+    const cleanEmail = Email.trim();
+    const cleanName = Fullname.trim();
+    const cleanUserId = sign_id.trim();
+
+    if (!cleanUserId || !sign_password || !cleanName || !cleanEmail || !birthday) {
       setLoginErr("Please fill out this field.");
       return;
     }
     if (sign_password.length < 8) {
       setLoginErr("Password must be at least 8 characters");
-
-      return "Password must be at least 8 characters";
+      return;
     }
 
-    const res = await Signup(Email, Fullname, sign_id, sign_password, birthday);
-    if (!res.signup) {
-      setSignupPopup(false);
-    } else window.location.reload();
-    return
+    const res = await Signup(
+      cleanEmail,
+      cleanName,
+      cleanUserId,
+      sign_password,
+      birthday,
+    );
+    if (!res?.signup) {
+      setLoginErr(res?.message || "Signup failed");
+      return;
+    }
+    window.location.reload();
   };
 
   const handleLogin = async () => {
@@ -66,14 +76,14 @@ export default function JoinToday() {
               <button
                 type="submit"
                 className="btn-join"
-                id="join-today-btn"
+                id="join-today-btn-h"
                 onClick={() => setSignupPopup(!SignupPopup)}
               >
                 <span className="">Signup</span>
               </button>
               <input
                 type="email"
-                id="email"
+                id="email1"
                 className="input-join"
                 placeholder="Email or username"
                 value={user_id}
@@ -129,7 +139,7 @@ export default function JoinToday() {
                   <div>
                     <input
                       type="email"
-                      id="email"
+                      id="email2"
                       className="input-join"
                       placeholder="Email or username"
                       value={user_id}
@@ -140,7 +150,7 @@ export default function JoinToday() {
                     />
                     <input
                       type="password"
-                      id="password"
+                      id="password2"
                       className="input-join"
                       placeholder="Password"
                       value={password}
@@ -198,7 +208,7 @@ export default function JoinToday() {
                   <div>
                     <input
                       type="email"
-                      id="email"
+                      id="email3"
                       className="input-join"
                       placeholder="Email"
                       value={Email}
@@ -242,12 +252,12 @@ export default function JoinToday() {
                     />
                     <label
                       id="dob-label"
-                      for="birthday"
+                      htmlFor="birthday"
                       className="block text-sm font-medium mb-1"
                     >
                       Date of Birth
                     </label>
-                    <div class="relative">
+                    <div className="relative">
                       <input
                         value={birthday}
                         onChange={(e) => setBirthday(e.target.value)}
@@ -255,7 +265,8 @@ export default function JoinToday() {
                         id="birthday"
                         name="birthday"
                         max="2008-07-11"
-                        class="color block w-full rounded-lg border  px-4 py-2.5 text-sm focus:outline-none aria-labelledby='dob-label'"
+                        className="color block w-full rounded-lg border  px-4 py-2.5 text-sm focus:outline-none "
+                        aria-labelledby='dob-label'
                       />
                     </div>
                     {loginErr && (

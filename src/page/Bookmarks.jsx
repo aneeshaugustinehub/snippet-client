@@ -126,10 +126,10 @@ export default function Bookmarks() {
             <BiBookmark className="text-sky-400 text-3xl" />
           </div>
           <p className="text-2xl font-bold text-black dark:text-white mb-2">
-            {search !== "All" ? "No results" : "Save posts for later"}
+            {search !== "" ? "No results" : "Save posts for later"}
           </p>
           <p className="text-gray-500 text-sm max-w-xs">
-            {search !== "All"
+            {search !== ""
               ? "Try a different search or filter."
               : "Bookmark posts to easily find them again in the future."}
           </p>

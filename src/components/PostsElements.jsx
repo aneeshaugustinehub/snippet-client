@@ -35,7 +35,7 @@ export function PostProfile({ post }) {
   const avatar = postUser?.profilePic
     ? BASE_URL + postUser?.profilePic
     : "/favicon.svg";
-  if (!postUser.userId) {
+  if (!postUser?.userId) {
     return (
       <>
         <span className="font-bold">@Deleted User</span>
@@ -68,11 +68,16 @@ export function PostProfile({ post }) {
 }
 
 export function ActionBtn({ posts }) {
+
+  const { useGetReplay } = usePosts();
+
   const navigate = useNavigate();
 
   const { likePost, rePosts } = usePosts();
   const { user, AddBookmark } = useUser();
   const [RepostPopUp, setRepostPopUp] = useState(false);
+
+  const { data: comment = [] } = useGetReplay(posts?._id);
 
   const serverLiked = user?.likedPosts?.some(
     (id) => id.toString() === posts?._id,
@@ -139,7 +144,7 @@ export function ActionBtn({ posts }) {
         <span className="p-1.5 rounded-full group-hover/btn:bg-sky-400/10 transition-colors">
           <BiMessageRounded className="text-base" />
         </span>
-        <span className="">{formatCount(posts?.commentCount)}</span>
+        <span className="">{formatCount(comment.length)}</span>
       </button>
       <button
         className="flex items-center text-gray-500 hover:text-green-400 group/btn transition-colors"
@@ -225,7 +230,7 @@ export default function Posts({ post }) {
                 closedby="any"
                 className={`color dark:bg-gray-900 bg-gray-200  m-auto rounded-lg flex`}
               >
-                {postUser?._id === user?._id ? (
+                {postUser?._id === user?.id ? (
                   <ul className="rounded-lg">
                     <li className="dropdown-item inline-flex ">
                       <button

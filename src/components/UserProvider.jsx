@@ -112,21 +112,23 @@ export const UserProvider = ({ children }) => {
   };
 
   const Signup = async (email, name, sign_id, sign_password, birthday) => {
-    console.log("sign up start");
+    const cleanEmail = email?.trim();
+    const cleanName = name?.trim();
+    const cleanUserId = sign_id?.trim();
 
-    if (!email.trim() || !name || !sign_id  || !sign_password || !birthday) {
-      return;
+    if (!cleanEmail || !cleanName || !cleanUserId || !sign_password || !birthday) {
+      return { signup: false, message: "All fields are required" };
     }
     if (sign_password.length < 8) {
-      return "Password must be at least 8 characters";
+      return { signup: false, message: "Password must be at least 8 characters" };
     }
     try {
       const res = await axios.post(
         USER_URL + "register",
         {
-          email: email,
-          name: name,
-          userId: sign_id,
+          email: cleanEmail,
+          name: cleanName,
+          userId: cleanUserId,
           password: sign_password,
           dob: birthday,
         },
@@ -134,17 +136,16 @@ export const UserProvider = ({ children }) => {
           withCredentials: true,
         },
       );
-      console.log(res);
       localStorage.setItem("token", res.data.token);
       setHasToken(true);
       queryClient.invalidateQueries({ queryKey: ["user"] });
       return res.data;
     } catch (error) {
-      if (error) {
-        console.log(error.message, "signup error");
-
-        return "signup error";
-      }
+      console.error("Signup error:", error);
+      return {
+        signup: false,
+        message: error.response?.data?.message || "Signup failed",
+      };
     }
   };
 
