@@ -6,8 +6,7 @@ A full-stack microblogging platform built with the MERN stack: post, like, bookm
 
 <!-- Replace (#) above with your deployed URL and server repo URL -->
 
-![Snippet screenshot](./docs/screenshot-home.png)
-<!-- Add 2-3 screenshots or a short GIF to /docs. This is the single biggest recruiter win. -->
+![Snippet UI Showcase](./docs/snippet-showcase.gif)
 
 ---
 
